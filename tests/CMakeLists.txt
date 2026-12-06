@@ -24,10 +24,11 @@ add_executable(raytracer_tests
   render/test_trace.cpp
   image/test_image.cpp
   output/test_png_saver.cpp
+  output/test_jpeg_saver.cpp
 )
 
 target_include_directories(raytracer_tests PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
-target_link_libraries(raytracer_tests PRIVATE raytracer_core raytracer_warnings lodepng Catch2::Catch2WithMain)
+target_link_libraries(raytracer_tests PRIVATE raytracer_core raytracer_warnings lodepng stb Catch2::Catch2WithMain)
 
 # Registers each TEST_CASE with CTest individually.
 list(APPEND CMAKE_MODULE_PATH ${catch2_SOURCE_DIR}/extras)
