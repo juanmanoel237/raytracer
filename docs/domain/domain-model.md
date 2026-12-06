@@ -14,6 +14,7 @@ classDiagram
     Scene "1" --> "*" Shape : owns
     Shape <|.. Sphere : implements
     Shape <|.. Plane : implements
+    Shape <|.. Triangle : implements
     Shape --> Hit : returns optional
     Hit --> Material : carries
     Shape --> Material : has
@@ -21,12 +22,14 @@ classDiagram
     Image "1" --> "*" Colour : pixels
     ImageSaver --> Image : saves
     PngSaver --|> ImageSaver : implements
+    JpegSaver --|> ImageSaver : implements
     Camera --> Vector : eye, screenCentre
     Ray --> Vector : origin, direction
     Hit --> Vector : point, normal
     Scene --> Vector : toLight
     Sphere --> Vector : centre
     Plane --> Vector : point, normal
+    Triangle --> Vector : a, b, c, normal
     trace --> Ray : takes
     trace --> Scene : takes
     trace --> Colour : returns
@@ -38,6 +41,7 @@ classDiagram
         operator+()
         operator-()
         dot()
+        cross()
         length()
         normalised()
         operator*(double t, Vector v)
@@ -94,6 +98,15 @@ classDiagram
         hit(Ray) optional~Hit~
     }
 
+    class Triangle {
+        a: Vector
+        b: Vector
+        c: Vector
+        normal: Vector
+        material: Material
+        hit(Ray) optional~Hit~
+    }
+
     class Scene {
         toLight: Vector
         shapes: unique_ptr~Shape~[]
@@ -126,6 +139,11 @@ classDiagram
     }
 
     class PngSaver {
+        save(Image, path)
+    }
+
+    class JpegSaver {
+        quality: int
         save(Image, path)
     }
 

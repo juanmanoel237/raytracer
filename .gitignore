@@ -5,6 +5,8 @@ compile_commands.json
 
 # Generated images
 *.png
+*.jpg
+*.jpeg
 
 # Local mirror of course guide
 docs/glassworks_guide/
