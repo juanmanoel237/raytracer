@@ -18,7 +18,7 @@ Following the existing `ImageSaver` abstraction (ADR 7), only `src/output/jpeg_s
 
 ## Status
 
-Proposed
+Accepted
 
 ## Consequences
 
